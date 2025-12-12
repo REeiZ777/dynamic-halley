@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Blog - Premium</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand cursor-pointer" onclick="app.showHome()">
+                <i class="bi bi-lightning-charge-fill me-2"></i>DevPulse
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar -->
+                <div class="ms-lg-4 search-wrapper">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" id="smart-search" class="search-input" placeholder="Rechercher..."
+                        oninput="app.handleSearch(this.value)">
+                </div>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link cursor-pointer active" onclick="app.showHome()">Accueil</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link cursor-pointer" onclick="app.toggleAdmin()">Admin</a></li>
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-sm btn-outline-secondary rounded-circle" onclick="app.toggleTheme()">
+                            <i class="bi bi-moon-fill" id="theme-icon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- VIEW: HOME -->
+    <div id="view-home">
+        <!-- Hero Section -->
+        <header class="hero text-center fade-up visible">
+            <div class="container">
+                <!-- Badge Removed Here -->
+                <h1 class="display-3">Explorer le Futur du Tech</h1>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <p class="lead mb-4">Une expérience de lecture immersive conçue pour les passionnés de design et
+                            de code.</p>
+                        <button class="btn btn-outline-dark rounded-pill px-4"
+                            onclick="document.getElementById('posts-container').scrollIntoView({behavior: 'smooth'})">Commencer
+                            la lecture</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container py-5">
+            <div id="posts-container" class="row g-4">
+                <!-- Posts will be injected here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- VIEW: DETAIL -->
+    <div id="view-detail" class="d-none">
+        <!-- Minimal Header for Post -->
+        <div class="container pt-5 pb-3">
+            <button class="btn btn-light rounded-circle shadow-sm" onclick="app.showHome()"><i
+                    class="bi bi-arrow-left"></i></button>
+        </div>
+
+        <main class="container pb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <article class="article-content fade-up visible">
+                        <h1 id="post-title" class="display-5 fw-bold mb-4">Chargement...</h1>
+                        <img id="post-image" src="" class="img-fluid rounded mb-5 w-100 d-none" alt="Article Image">
+
+                        <div id="post-body" class="typography">
+                            <!-- Content -->
+                        </div>
+
+                        <hr class="my-5">
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Partager cet article</span>
+                            <div>
+                                <button class="btn btn-light btn-sm rounded-circle"><i
+                                        class="bi bi-twitter"></i></button>
+                                <button class="btn btn-light btn-sm rounded-circle"><i
+                                        class="bi bi-linkedin"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 bg-light p-4 rounded-4">
+                            <h4 class="mb-4">Commentaires</h4>
+
+                            <!-- Comment List -->
+                            <div id="comments-list" class="mb-4 d-flex flex-column gap-3">
+                                <!-- JS Injected -->
+                            </div>
+
+                            <!-- Comment Form -->
+                            <div class="d-flex gap-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                    style="width: 40px; height: 40px;">Moi</div>
+                                <div class="w-100">
+                                    <textarea id="comment-input" class="form-control border-0 shadow-sm mb-2" rows="2"
+                                        placeholder="Laissez un commentaire..."></textarea>
+                                    <button class="btn btn-material btn-sm float-end"
+                                        onclick="app.submitComment()">Envoyer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- VIEW: ADMIN DASHBOARD -->
+    <div id="view-admin" class="d-none">
+        <header class="hero text-center fade-up visible bg-dark text-white">
+            <div class="container">
+                <h1 class="display-4">Dashboard Admin</h1>
+                <p class="lead">Gérer vos articles et le contenu.</p>
+            </div>
+        </header>
+
+        <main class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card p-4">
+                        <h4><i class="bi bi-pencil-square me-2"></i>Nouvel Article</h4>
+                        <hr>
+                        <div class="mb-3">
+                            <label class="form-label">Titre</label>
+                            <input type="text" id="admin-title" class="form-control"
+                                placeholder="Titre de l'article...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Image URL (Unsplash)</label>
+                            <input type="text" id="admin-image" class="form-control"
+                                placeholder="https://source.unsplash.com/...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contenu (HTML supporté)</label>
+                            <textarea id="admin-content" class="form-control" rows="6"
+                                placeholder="<p>Votre contenu ici...</p>"></textarea>
+                        </div>
+                        <button class="btn btn-material w-100" onclick="app.createPost()">Publier l'article</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 mt-auto">
+        <div class="container">
+            <h5 class="fw-bold mb-3">DevPulse</h5>
+            <p class="text-muted small mb-4">Fait avec <i class="bi bi-heart-fill text-danger"></i> et du code propre.
+            </p>
+            <div class="text-muted small">
+                © 2023 Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
